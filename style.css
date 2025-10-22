@@ -1,0 +1,196 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #121212;
+    color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+/* Container */
+.container {
+    width: 100%;
+    max-width: 900px;
+    background-color: #1e1e1e;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+
+/* Header */
+h1 {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+/* Form */
+#expense-form {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+#expense-name,
+#expense-amount {
+    padding: 12px 15px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: 1px solid #333;
+    background-color: #2b2b2b;
+    color: #f0f0f0;
+    outline: none;
+    flex: 1;
+    transition: 0.3s;
+}
+
+#expense-name:focus,
+#expense-amount:focus {
+    border-color: #3498db;
+}
+
+#submit-btn {
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    background-color: #3498db;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#submit-btn:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+}
+
+/* Expense list */
+#expense-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: none;
+    overflow: visible;
+}
+
+/* Fade-in animation for new expenses */
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Individual expense item */
+.expense {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #2b2b2b;
+    border-radius: 12px;
+    padding: 12px 15px;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+    border: none;
+    user-select: none;
+    transition: transform 0.3s ease, background-color 0.3s;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+    animation: fadeIn 0.4s ease forwards;
+}
+
+/* Hover animation for expenses */
+.expense:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 20px rgba(52, 152, 219, 0.3);
+    background-color: #343434;
+}
+
+/* Delete button */
+.expense button {
+    background-color: #e74c3c;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+    user-select: none;
+}
+
+.expense button:hover {
+    background-color: #c0392b;
+    transform: translateY(-1px);
+}
+
+/* Empty state */
+#empty-cart {
+    text-align: center;
+    font-style: italic;
+    color: #888;
+    padding: 12px 15px;
+    background-color: #2b2b2b;
+    border-radius: 12px;
+    pointer-events: none;
+}
+
+/* Total section */
+#total {
+    margin-top: 25px;
+    padding: 15px;
+    background-color: #2b2b2b;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(52,152,219,0.2);
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+#total:hover {
+    background-color: #343434;
+    box-shadow: 0 6px 16px rgba(52,152,219,0.3);
+}
+
+/* Remove number arrows */
+#expense-amount::-webkit-outer-spin-button,
+#expense-amount::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+#expense-amount[type=number] {
+    -moz-appearance: textfield;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+    #expense-form {
+        flex-direction: column;
+    }
+}
